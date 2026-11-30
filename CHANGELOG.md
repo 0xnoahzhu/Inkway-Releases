@@ -2,6 +2,12 @@
 
 Release notes for each Inkway version, newest first. Added by the release script.
 
+## 0.9.4 - 2026-11-30
+
+- The status bar no longer shows version numbers
+- A red dot on GO, on Settings and on the matching Settings tab tells you when Inkway or mihomo can be updated; it goes away once you update
+- Settings › Core shows the profile in use; Reload and Open folder act on it
+
 ## 0.9.3 - 2026-11-30
 
 - Profiles: keep several subscriptions and config files (imported or linked) and switch between them on the Config page
