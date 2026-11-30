@@ -2,6 +2,10 @@
 
 Release notes for each Inkway version, newest first. Added by the release script.
 
+## 0.9.5 - 2026-11-30
+
+- The profile forms (add subscription, edit, rename, delete) are readable again in both light and dark themes
+
 ## 0.9.4 - 2026-11-30
 
 - The status bar no longer shows version numbers
