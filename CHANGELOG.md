@@ -2,6 +2,14 @@
 
 Release notes for each Inkway version, newest first. Added by the release script.
 
+## 0.9.9 - 2026-12-01
+
+- Adopted official mihomo `GLOBAL` group semantics in Global mode: switching to Global mode preserves `GLOBAL`'s own selection (any proxy group, individual node, or `DIRECT` / `REJECT`) instead of forcing `Select`, with full support across Home, Proxies, Status Bar, Mini Window, Tray Menu, Connections, and Routes
+- Upgraded the Status Bar and Mini Window node pickers with multi-group tabs and instant optimistic switching: pick nodes for any proxy group in Rule mode, switch `GLOBAL` between groups or pick nodes inside the followed group in Global mode, and reach every city of the active group via candidate city pins on the Home map
+- Cleaned up Direct mode and off-map cards: turned Home's `DIRECT` and `REJECT` cards into static status cards with dynamic direct-rule counts, removed duplicate "No proxy" labels, and disabled inactive node pickers and map routes in Direct / stopped states
+- Improved core throughput and background efficiency: decoupled mihomo stdout/stderr log draining onto an async batched channel so log bursts never stall proxy traffic, throttled background API polling when minimized or hidden, cached `UsageLog` totals, pooled proxied `GeoService` connections, and restricted Windows Firewall rules strictly to `system` / `mixed` TUN stacks
+- Fixed occasional tray icon left-click restore failures and gave the tray menu's Exit IP a dedicated monospace line with a full hover tooltip
+
 ## 0.9.8 - 2026-11-30
 
 - Fixed "Reload config" and Settings hot-reloads failing on bundled local and linked profiles by authorizing Inkway's runtime work folder in mihomo's `SAFE_PATHS`, with automatic restart fallback and accurate reload status feedback
