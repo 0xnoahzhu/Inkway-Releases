@@ -2,6 +2,26 @@
 
 Release notes for each Inkway version, newest first. Added by the release script.
 
+## 0.9.6 - 2026-11-30
+
+- Home, Proxies, Connections, Rules, Routes, Traffic, Logs, the mini window, the tray menu and the taskbar control show what the mihomo core is doing: real nodes, groups, connections, rules, latencies, traffic and logs instead of sample data
+- The exit IP card asks through the core whenever it runs outside direct mode, so its rules decide the way out; it says when a rule sends the check site out through DIRECT, and it asks again when the mode or the picked node changes
+- Home's map puts YOU where this PC really connects from (looked up from its own connection, remembered), and exits in the same city share one pin
+- Latencies are there right after the core starts; a node that was never measured shows "—" instead of "timeout"
+- TUN: turning it on asks Windows for administrator permission (one prompt) and restarts Inkway with it; when TUN was on, Inkway asks again at its next start, and "Launch at startup" becomes a task that runs Inkway with the highest privileges so signing in starts it without a prompt
+- Traffic totals now count every byte (from the core's own counters), where sampling open connections missed short ones, and the Traffic page breaks down usage directly by node instead of server
+- Global mode sends everything through the main group's node: mihomo's GLOBAL group starts on DIRECT, so "global" used to go out directly while the status bar showed a node; the exit IP card and the status bar now show what GLOBAL really uses
+- Home's map lists every node of a place, one row each with its name, protocol and latency; tapping a row picks exactly that node, and map scaling floors cleanly so resizing never triggers a horizontal scrollbar
+- Turning TUN on keeps the system proxy on: the copy that takes over after the UAC prompt starts with both on, and says why if the core can't bring TUN up
+- Proxies lists one card per node across full-width provider sections with uniform card columns, and Home's route cards name the node they go through instead of its server
+- Routes maps apps → routes → nodes directly (no server grouping), with clickable node cards on the right to trace every route and app using that node
+- Quitting from the tray menu now asks for confirmation inline inside the tray popup instead of popping up the main window
+- The taskbar status pill restores its Z-order immediately on tray clicks and Explorer taskbar events instead of briefly disappearing behind the taskbar
+- Quick tips are now only shown on first install or after an update, staying hidden once acknowledged
+- Importing a local config file now automatically bundles relative local dependencies (proxy/rule providers, TLS files, Tailscale state folders and companion geodata) into a self-contained folder, and warns with a "Link instead" option when required files are missing or outside the folder
+- The system proxy is remembered like TUN: left on when you quit, it comes back on at the next start once the core runs, and with TUN remembered the UAC prompt comes before the window opens
+- Fixed UI freezes, background redraw churn, GeoService lookup storms, controller-reload targeting, crash-restart proxy restoration and saved pick re-application after reload
+
 ## 0.9.5 - 2026-11-30
 
 - The profile forms (add subscription, edit, rename, delete) are readable again in both light and dark themes
