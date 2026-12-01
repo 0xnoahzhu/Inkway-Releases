@@ -2,6 +2,14 @@
 
 Release notes for each Inkway version, newest first. Added by the release script.
 
+## 0.9.8 - 2026-11-30
+
+- Fixed "Reload config" and Settings hot-reloads failing on bundled local and linked profiles by authorizing Inkway's runtime work folder in mihomo's `SAFE_PATHS`, with automatic restart fallback and accurate reload status feedback
+- Improved the Home map's node breakdown popup: kept the header and close button fixed at the top while scrolling, docked the card beside the map on wide windows so the map stays unobstructed (and avoided pins on compact windows), and dropped redundant server-count labels
+- Dynamically hid Tailnet / Tailscale headers and summaries on Home, Config, and Routes when the active profile defines no Tailscale outbounds
+- Moved the Settings › Core saved-overrides banner into a compact sticky left sidebar card with a "View changes" YAML flyout
+- Restored symmetric reverse retract animation, scrim fade-out, and counter-clockwise GO button spin when closing the GO navigation menu
+
 ## 0.9.7 - 2026-11-30
 
 - Fixed missing nodes and empty providers right after switching to or importing a profile: Inkway now waits briefly for mihomo to finish initializing proxy providers and groups on startup, and automatically rebuilds the live topology whenever provider or group membership changes later
