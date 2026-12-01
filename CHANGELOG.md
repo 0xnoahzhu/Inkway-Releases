@@ -2,6 +2,11 @@
 
 Release notes for each Inkway version, newest first. Added by the release script.
 
+## 0.9.7 - 2026-11-30
+
+- Fixed missing nodes and empty providers right after switching to or importing a profile: Inkway now waits briefly for mihomo to finish initializing proxy providers and groups on startup, and automatically rebuilds the live topology whenever provider or group membership changes later
+- Fixed "Show the file" opening the wrong Explorer folder for bundled local profiles by normalizing directory separators in profile file paths
+
 ## 0.9.6 - 2026-11-30
 
 - Home, Proxies, Connections, Rules, Routes, Traffic, Logs, the mini window, the tray menu and the taskbar control show what the mihomo core is doing: real nodes, groups, connections, rules, latencies, traffic and logs instead of sample data
